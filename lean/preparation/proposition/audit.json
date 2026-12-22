@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A pure zero mode has constant density one over two pi, making both the transfer difference and the probability expression zero.",
+      "clause": "source-claim",
+      "conclusion": "The first transfer minus its antipodal counterpart gives one minus twice the initial mass, with the initial rather than final wave in the integral.",
+      "definitions": "The initial wave has the positive quadratic phase and inverse square root normalization. The integral runs forward over a half circle.",
+      "dependencies": "Equation B3 equates final density with initial density shifted by pi. Conservation over the semicircle gives the signed difference in equation 45.",
+      "hypotheses": "Unit total mass is needed for the complementary probability to be one minus the integral. It is explicitly assumed here.",
+      "nonvacuity": "A superposition of modes zero and one gives nonconstant density and can distinguish the initial phase from its negative.",
+      "quantifiers": "All finite cutoffs, complex coefficient sequences of unit truncated norm and all real initial angles are included.",
+      "scope_and_credit": "Page 11 supplies the proof role and page 9 the original claim. Both translated descriptions and the formal definition use the same initial time.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bccb8ac380ed31254ccd3d0894fe1a441630a9d9f401b059d2ee038f7c7f3d0d",
+  "repository": "lean4human/L4H-20261222-234305-5499-RingAntipodalTransferDifferenceHalfPi",
+  "reviewer_operation": "site-review-anV7sF8Gq-2ATro1vSYi-3Ru_V1Z6Fd5ir9kibl932U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All finite cutoffs, complex coefficient sequences of unit truncated norm and all real initial angles are included. The initial wave has the positive quadratic phase and inverse square root normalization. The integral runs forward over a half circle. Unit total mass is needed for the complementary probability to be one minus the integral. It is explicitly assumed here. The first transfer minus its antipodal counterpart gives one minus twice the initial mass, with the initial rather than final wave in the integral.",
+  "source_digest": "1430978b67f377ca7835f13540590b0e6d88361722a5a8f496a7021812f7b101",
+  "target_id": "proposition"
+}

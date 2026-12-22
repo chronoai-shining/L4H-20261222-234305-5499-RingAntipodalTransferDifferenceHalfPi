@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b0693f257f68fa5f8a9ce64bab9961fe3b800b2a2db996525c328ab78d566b4f",
-      "source": {
-        "revision": "f819ec33f55693998f98e902da9daf2497dc8760",
-        "path": "README.md",
-        "sha256": "1430978b67f377ca7835f13540590b0e6d88361722a5a8f496a7021812f7b101",
-        "authors": [
-          "Shiloh Kiu",
-          "Tomasz Paterek",
-          "Arseni Goussev"
-        ],
-        "locator": "Page 9, Section V, second paragraph, Eq. (45), difference of the transfers through two antipodal points",
-        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev state the identity as Eq. (45) and prove it in Appendix B from Eq. (B3), which shows that at alpha equal to pi over 2 the final wave function is the initial one shifted by pi."
-      },
       "reading": {
         "en": {
           "statement": "For every $N\\ge0$, all $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ and every angle $\\varphi$, $T_{QM}(\\varphi,\\pi/2)-T_{QM}(\\varphi+\\pi,\\pi/2)=1-2\\int_{\\varphi}^{\\varphi+\\pi}|\\psi_0(\\theta)|^2\\,d\\theta$, where $\\psi_0(\\theta)=\\frac{1}{\\sqrt{2\\pi}}\\sum_{m=-N}^{N}c_m e^{i(m\\theta+m^2\\pi/2)}$ is the wave function at the initial time $-T/2$.",
@@ -37,7 +23,45 @@
           "title": "alpha 等于二分之 pi 时环上两个对径点处概率转移之差",
           "value": "该恒等式是式 (46) 中二分之一上界背后的第二个对径关系。它表明在这个时间窗口内，两个半圆之间的净转移只取决于其中一个半圆的初始概率，而与概率绕环多少圈无关；形式化它可以检验式 (B3) 的半周期平移以及从概率流到概率的过渡。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N equal to zero gives the constant state, with zero transfers and P equal to one half, so both sides vanish. The identity needs the normalization, since the right side compares P with the total probability one.",
+        "correspondence": {
+          "conclusion": "The transfer through phi minus the transfer through phi plus pi, both at alpha equal to pi over 2, equals one minus twice the integral from phi to phi plus pi of the squared modulus of the initial wave function.",
+          "correspondence": "ringTransfer is the transfer of Eq. (17) for a state supported on the indices from minus N to N, with real parts taken termwise because the double sum is real. ringInitialWave at alpha equal to pi over 2 is the wave function of Eq. (14) at time minus T over 2, and the interval integral of its squared modulus from phi to phi plus pi is P. The equation is Eq. (45).",
+          "definitions": "ringTransfer N c phi alpha is alpha over pi times the double sum over m and n from minus N to N of m plus n times Real.sinc of alpha times m squared minus n squared times the real part of the conjugate of c m times c n times the exponential of minus i times m minus n times phi. ringNormalized N c says that the squared moduli of c m for m from minus N to N sum to one. ringInitialWave N c alpha theta is the inverse of the square root of two pi times the sum over m from minus N to N of c m times the exponential of i times m theta plus m squared alpha.",
+          "hypotheses": "N is a natural number, c assigns a complex number to each integer with squared moduli summing to one over the indices from minus N to N, and phi is a real number.",
+          "reviewer": "site-review-anV7sF8Gq-2ATro1vSYi-3Ru_V1Z6Fd5ir9kibl932U",
+          "scope": "Every normalized finite superposition of angular momentum eigenstates on the ring and every angle, at alpha equal to pi over 2.",
+          "source_statement": "Page 9, Section V, second paragraph, Eq. (45), difference of the transfers through two antipodal points: $T_{QM}(\\varphi,\\pi/2)-T_{QM}(\\varphi+\\pi,\\pi/2)=1-2P$, where $P\\ge0$ is the initial probability of finding the particle in the semicircle between $\\varphi$ and $\\varphi+\\pi$"
+        },
+        "dependencies": "Mathlib with file-scope definitions of the quantum probability transfer through an angle as a finite double sum with Real.sinc, the classical upper bound with the ceiling of two m alpha over pi, the violation as their difference, the normalization of the amplitudes and, for the difference identity, the initial wave function as a finite Fourier sum.",
+        "domains": "N is a natural number, the coefficients are complex numbers indexed by the integers whose squared moduli sum to one over the indices from minus N to N, and the angle is any real number.",
+        "evidence": {
+          "audit_sha256": "f77a9abfd6984c34a922728fe9ec97eaa1c8ede20837f6276af960c11a6830fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bccb8ac380ed31254ccd3d0894fe1a441630a9d9f401b059d2ee038f7c7f3d0d"
+        },
+        "nonvacuity": "Normalized states exist for every N, for instance c zero equal to one. For c zero and c one equal to the square root of one half, the difference of the transfers is two cosine phi over pi and P is one half minus cosine phi over pi, so both sides are nonzero for most angles and agree.",
+        "preparer": "site-publication-f819ec33f55693998f98e902da9daf2497dc8760",
+        "reviewer": "site-review-anV7sF8Gq-2ATro1vSYi-3Ru_V1Z6Fd5ir9kibl932U",
+        "source_sha256": "1430978b67f377ca7835f13540590b0e6d88361722a5a8f496a7021812f7b101",
+        "target_digest": "b0693f257f68fa5f8a9ce64bab9961fe3b800b2a2db996525c328ab78d566b4f"
+      },
+      "source": {
+        "authors": [
+          "Shiloh Kiu",
+          "Tomasz Paterek",
+          "Arseni Goussev"
+        ],
+        "locator": "Page 9, Section V, second paragraph, Eq. (45), difference of the transfers through two antipodal points",
+        "path": "README.md",
+        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev state the identity as Eq. (45) and prove it in Appendix B from Eq. (B3), which shows that at alpha equal to pi over 2 the final wave function is the initial one shifted by pi.",
+        "revision": "f819ec33f55693998f98e902da9daf2497dc8760",
+        "sha256": "1430978b67f377ca7835f13540590b0e6d88361722a5a8f496a7021812f7b101"
+      },
+      "state": "ready",
+      "target_digest": "b0693f257f68fa5f8a9ce64bab9961fe3b800b2a2db996525c328ab78d566b4f"
     }
   }
 }
